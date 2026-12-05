@@ -388,7 +388,7 @@ li { margin-bottom: .3rem; }
 }
 
 @media print {
-  .topbar, .footer, .print-btn, .print-hint, .detail__back, .detail__nav, .skip, .btn { display: none !important; }
+  .topbar, .footer, .print-btn, .print-hint, .feedback, .contribute, .detail__back, .detail__nav, .skip, .btn { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .detail { padding: 0; }
   .detail a { color: #000; text-decoration: none; }
@@ -1328,6 +1328,40 @@ li { margin-bottom: .3rem; }
   letter-spacing: .02em; color: var(--muted); margin: -2px 0 14px;
 }
 
+/* ---------- Обратная связь ---------- */
+
+.feedback {
+  margin: 30px 0 16px; padding: 20px 22px;
+  border: 2px solid var(--ink); background: var(--paper-hi);
+  box-shadow: 6px 6px 0 rgba(16, 29, 22, .12);
+}
+.feedback__title { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin: 0 0 8px; }
+.feedback__lead { max-width: 62ch; margin: 0 0 14px; }
+.feedback__note {
+  margin: 10px 0 0; font-family: var(--sans); font-size: max(11px, .66rem);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.feedback__soon { font-family: var(--sans); font-size: max(11px, .7rem); color: var(--rust); }
+
+.contribute {
+  margin: 34px 0 26px; padding: 22px 24px;
+  border: 2px solid var(--ink); background: var(--paper-hi);
+  box-shadow: 6px 6px 0 rgba(16, 29, 22, .12);
+}
+.contribute h2 { margin: 4px 0 10px; }
+.contribute__lead { max-width: 64ch; margin: 0 0 16px; }
+.contribute__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.contribute__card { border: 1px solid rgba(16, 29, 22, .3); padding: 13px 15px; background: #f7f1df; }
+.contribute__card h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.contribute__card p { margin: 0 0 10px; font-size: .96rem; }
+.contribute__note { margin: 14px 0 0; font-size: .92rem; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .contribute__grid { grid-template-columns: 1fr; }
+  .contribute { padding: 18px; }
+  .feedback { padding: 16px; }
+}
+
 /* ---------- Мера строки ---------- */
 
 /* Кейс: наборная колонка 600px (≈70 знаков) внутри полосы 900px,
@@ -1390,7 +1424,6 @@ li { margin-bottom: .3rem; }
     <div>
       <p><b>Путь Маугли</b> — база знаний клуба менторов СПбГУ. Декабрь 2026.</p>
       <p>Собрано по шести встречам: 23.10, 30.10, 05.11, 20.11, 27.11 и 03.12.2026.</p>
-      <p>Сцены Киплинга пересказаны своими словами. Кейс с Балу и «простыми радостями» отмечен как версия Disney 1967 года.</p>
       <p class="footer__author">Автор проекта — <a href="#/authors?id=project">Филипп Чистяков</a></p>
       <div class="footer__social">
         <a href="https://t.me/phichibook" target="_blank" rel="noopener noreferrer">Telegram-канал</a>
@@ -1416,6 +1449,12 @@ li { margin-bottom: .3rem; }
     edition: "База знаний клуба менторов",
     updated: "декабрь 2026",
     sourceNote: "Собрано по шести встречам клуба менторов: 23.10, 30.10, 05.11, 20.11, 27.11 и 03.12.2026."
+  },
+
+  feedback: {
+    url: "https://forms.yandex.ru/u/6b13ef4f1f1eb5dfec870234/",
+    toolParam: "tool",
+    topicParam: "topic"
   },
 
   stages: [
@@ -3450,6 +3489,14 @@ li { margin-bottom: .3rem; }
       st.num + ': ' + st.title + '</span></a>';
   };
 
+  V.feedback = function (kind, value) {
+    var f = (window.KB && KB.feedback) || {};
+    var url = f.url || "";
+    if (!url) return "";
+    var param = kind === "tool" ? (f.toolParam || "tool") : (f.topicParam || "topic");
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + encodeURIComponent(param) + "=" + encodeURIComponent(value);
+  };
+
   function hero() {
     return '<section class="hero"><div class="wrap hero__in">' +
       '<div class="hero__copy">' +
@@ -3666,6 +3713,12 @@ li { margin-bottom: .3rem; }
       '<div class="support-grid">' + support + '</div>' +
       (t.cases.length ? '<p class="detail__section-title">Кейсы, где инструмент работает</p>' +
         '<div class="detail__grid">' + t.cases.map(V.caseMini).join("") + '</div>' : '') +
+      '<section class="feedback">' +
+      '<h2 class="feedback__title">Расскажите, как это работает у вас</h2>' +
+      '<p class="feedback__lead">Попробовали этот инструмент? Напишите, что получилось и что нет: разберём и, если разрешите, добавим историю в карточку.</p>' +
+      (V.feedback("tool", t.title) ? '<p><a class="btn" href="' + V.feedback("tool", t.title) + '" target="_blank" rel="noopener noreferrer">Оставить отзыв</a></p>' : '<p class="feedback__soon">Форма отзывов настраивается — ссылка появится здесь.</p>') +
+      '<p class="feedback__note">Яндекс Форма · 2 минуты · с вашего согласия имя появится в базе</p>' +
+      '</section>' +
       '<div class="detail__nav">' +
       (prev ? '<a href="#/tool/' + prev.id + '">← ' + prev.title + '</a>' : '<span></span>') +
       (next ? '<a href="#/tool/' + next.id + '">' + next.title + ' →</a>' : '<span></span>') +
@@ -3769,8 +3822,8 @@ li { margin-bottom: .3rem; }
         '<div><h4>Риски</h4><ul>' + a.risks.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
         '</div>' +
         '<div class="arch__cols">' +
-        '<div><h4>Что взять</h4><ul>' + a.take.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
-        '<div><h4>Что не копировать</h4><ul>' + a.dont.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
+        '<div><h4>Что использовать</h4><ul>' + a.take.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
+        '<div><h4>Чего избегать</h4><ul>' + a.dont.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
         '</div>' +
         '<div class="arch__links">' + a.tools.map(V.toolChip).join("") + a.cases.map(V.caseChip).join("") + '</div>' +
         '</div></article>';
@@ -3796,6 +3849,12 @@ li { margin-bottom: .3rem; }
   };
 
   V.about = function () {
+    var card = function (topic, title, text) {
+      var href = V.feedback("topic", topic);
+      return '<article class="contribute__card"><h3>' + title + '</h3><p>' + text + '</p>' +
+        (href ? '<a class="btn btn--ghost" href="' + href + '" target="_blank" rel="noopener noreferrer">Заполнить форму</a>' : '<span class="feedback__soon">Ссылка скоро появится</span>') +
+        '</article>';
+    };
     return '<div class="wrap">' +
       '<div class="view-head"><p class="eyebrow">Как пользоваться</p>' +
       '<h2>Зачем эта база и кому она нужна</h2>' +
@@ -3821,9 +3880,21 @@ li { margin-bottom: .3rem; }
       '<li>Откройте игровое поле и найдите этап, в котором вы сейчас.</li>' +
       '<li>Возьмите один инструмент и одну фразу. Попробуйте на следующей встрече — и вернитесь к разбору.</li>' +
       '</ol>' +
+      '<section class="contribute">' +
+      '<p class="eyebrow">Принести в базу</p>' +
+      '<h2>Добавьте свой опыт</h2>' +
+      '<p class="contribute__lead">У базы один источник — разговоры участников. Можно принести инструмент, поделиться наблюдением, задать вопрос или уточнить формулировку. Всё читаем, уточняем и добавляем с вашим именем.</p>' +
+      '<div class="contribute__grid">' +
+      card("instrument", "Добавить инструмент", "Приём, который работает у вас: как устроен и когда его брать.") +
+      card("observation", "Поделиться наблюдением", "Что происходит с менти или в паре — даже без готового решения.") +
+      card("question", "Задать вопрос", "Где в базе пробел или спорное место: ответим и допишем.") +
+      card("clarify", "Уточнить детали", "Формулировка неточна или устарела — покажите, где.") +
+      '</div>' +
+      '<p class="contribute__note">Отвечаем в течение недели. С вашего согласия имя автора появляется в карточке.</p>' +
+      '</section>' +
       '<div class="callout" style="margin-top:26px"><h3>Честность и ограничения</h3>' +
-      '<p>База собрана по шести встречам клуба (23.10, 30.10, 05.11, 20.11, 27.11 и 03.12.2026). Встреча 30.10 записана с двумя участниками — Филиппом и Марией. Формулировки инструментов — редакторская переработка, а не дословные цитаты.</p>' +
-      '<p>Сцены Киплинга пересказаны; кейс «Медвежьи радости» помечен как версия Disney 1967 года. Это не методика сертификации, не супервизия и не замена профессиональной подготовке.</p></div>' +
+      '<p>База собрана по шести встречам клуба (23.10, 30.10, 05.11, 20.11, 27.11 и 03.12.2026). Формулировки инструментов — редакторская переработка, а не дословные цитаты.</p>' +
+      '<p>Это не методика сертификации, не супервизия и не замена профессиональной подготовке.</p></div>' +
       '<p style="padding-bottom:50px"><a class="btn" href="#/authors">Кто принёс эти инструменты →</a></p>' +
       '</div>';
   };
