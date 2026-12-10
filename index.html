@@ -388,7 +388,7 @@ li { margin-bottom: .3rem; }
 }
 
 @media print {
-  .topbar, .footer, .print-btn, .print-hint, .feedback, .contribute, .detail__back, .detail__nav, .skip, .btn { display: none !important; }
+  .topbar, .footer, .print-btn, .feedback, .contribute, .detail__back, .detail__nav, .skip, .btn { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .detail { padding: 0; }
   .detail a { color: #000; text-decoration: none; }
@@ -865,6 +865,12 @@ li { margin-bottom: .3rem; }
   text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
 }
 .meet-card__phrase q { font-size: 1.02rem; font-style: italic; quotes: "«" "»"; }
+.meet-card__risk { border-top: 1px dashed rgba(16, 29, 22, .25); padding: 12px 16px; background: #f1e6cf; }
+.meet-card__risk b {
+  display: block; font-family: var(--sans); font-size: max(11px, .68rem); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--rust); margin-bottom: 4px;
+}
+.meet-card__risk p { margin: 0; font-size: .95rem; line-height: 1.45; }
 .meet-card__foot {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
   border-top: 1px dashed rgba(16, 29, 22, .25); padding: 12px 16px 14px;
@@ -897,6 +903,7 @@ li { margin-bottom: .3rem; }
 .fork__no li { font-size: .9rem; padding-left: 1rem; position: relative; }
 .fork__no li::before { content: "—"; position: absolute; left: 0; color: var(--rust); }
 .fork__balance { font-size: .98rem; margin: 0; }
+.fork__move { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed rgba(16, 29, 22, .25); font-size: .98rem; }
 
 /* ---------- Попробуй на ближайшей встрече ---------- */
 
@@ -1323,13 +1330,6 @@ li { margin-bottom: .3rem; }
   .detail__section-title { color: #000; border-top: 1px solid #999; padding-top: 8px; }
 }
 
-.print-hint {
-  font-family: var(--sans); font-size: max(11px, .68rem); line-height: 1.35;
-  letter-spacing: .02em; color: var(--muted); margin: -2px 0 14px;
-}
-
-/* ---------- Обратная связь ---------- */
-
 .feedback {
   margin: 30px 0 16px; padding: 20px 22px;
   border: 2px solid var(--ink); background: var(--paper-hi);
@@ -1482,7 +1482,7 @@ li { margin-bottom: .3rem; }
 
   authors: [
     {
-      id: "filipp", name: "Филипп", full: "Филипп Чистяков", role: "Автор идеи, ведущий клуба, консультант", monogram: "Ф",
+      id: "filipp", name: "Филипп", full: "Филипп Чистяков", role: "Автор идеи, ведущий клуба, консультант", monogram: "Ф", tg: "Phichi84",
       meetings: ["23.10", "30.10", "05.11", "20.11", "27.11", "03.12"],
       brought: [
         "Архитектура среды: предварительный такт до первой встречи, документ с отзывами и коллажем.",
@@ -1494,7 +1494,7 @@ li { margin-bottom: .3rem; }
       note: "В записях ведёт встречи, чаще других возвращается к конструкции программы и к тому, как менти выходит из неё с ощутимым результатом."
     },
     {
-      id: "maria", name: "Мария", full: "Мария Тагеева", role: "Социальный антрополог, ментор", monogram: "М",
+      id: "maria", name: "Мария", full: "Мария Тагеева", role: "Социальный антрополог, ментор", monogram: "М", tg: "maria_leoni_0711",
       meetings: ["23.10", "30.10", "05.11", "20.11", "27.11", "03.12"],
       brought: [
         "Контракт в одном письме: правила, каналы, записи, рефлексия, инициатива менти.",
@@ -1506,7 +1506,7 @@ li { margin-bottom: .3rem; }
       note: "Работает с психологами, встречается рано утром, записывает встречи и просит рефлексию. В записях — главный источник инструментов про контакт и границы."
     },
     {
-      id: "ekaterina", name: "Екатерина", full: "Екатерина Трегубова", role: "Коуч, ментор", monogram: "Е",
+      id: "ekaterina", name: "Екатерина", full: "Екатерина Трегубова", role: "Коуч, ментор", monogram: "Е", tg: "TregubovaES",
       meetings: ["23.10", "05.11", "27.11", "03.12"],
       brought: [
         "Различение анкетного и настоящего запроса: «корабли бороздят просторы Вселенной».",
@@ -1520,7 +1520,7 @@ li { margin-bottom: .3rem; }
       note: "Отвечает за «сверку часов»: горизонты планирования, метрики, качество результата. В записи 03.12 — подарки и завершение программы."
     },
     {
-      id: "anastasia", name: "Анастасия", full: "Анастасия Демичева", role: "Организатор мероприятий, ментор", monogram: "А",
+      id: "anastasia", name: "Анастасия", full: "Анастасия Демичева", role: "Организатор мероприятий, ментор", monogram: "А", tg: "demichevasp",
       meetings: ["23.10", "05.11"],
       brought: [
         "Мост через живое мероприятие: пригласить менти туда, где видно среду.",
@@ -1532,7 +1532,7 @@ li { margin-bottom: .3rem; }
       note: "Проводит мероприятия в торгово-промышленной палате, училась на программе менторинга у Светланы Харченко. В записях — источник дисциплины сессии."
     },
     {
-      id: "alexander", name: "Александр", full: "Александр Орлов", role: "PR в госструктурах, ментор", monogram: "А",
+      id: "alexander", name: "Александр", full: "Александр Орлов", role: "PR в госструктурах, ментор", monogram: "А", tg: "orlofficial",
       meetings: ["05.11", "20.11", "27.11", "03.12"],
       brought: [
         "Кино и фильмы о профессии как способ проверить интерес менти.",
@@ -1544,7 +1544,7 @@ li { margin-bottom: .3rem; }
       note: "Живёт и работает в Калининградской области. В записи 20.11 его реплики разошлись по двум меткам спикера — это одна и та же роль."
     },
     {
-      id: "ilya", name: "Илья", full: "Илья Маляренко", role: "Ментор, работает с диагностикой", monogram: "И",
+      id: "ilya", name: "Илья", full: "Илья Маляренко", role: "Ментор, работает с диагностикой", monogram: "И", tg: "domininostri",
       meetings: ["23.10"],
       brought: [
         "Тесты, рефлексивные эссе и шаблон на один слайд: сначала понять себя, потом рынок.",
@@ -1556,7 +1556,7 @@ li { margin-bottom: .3rem; }
       note: "Его подход — самый «инженерный» в записях: диагностика, шаблоны, границы. Хорош там, где менти нужна структура, а не поддержка."
     },
     {
-      id: "dmitry", name: "Дмитрий", full: "Дмитрий Фазанов", role: "Предприниматель, ментор", monogram: "Д",
+      id: "dmitry", name: "Дмитрий", full: "Дмитрий Фазанов", role: "Предприниматель, ментор", monogram: "Д", tg: "dafazanov",
       meetings: ["23.10"],
       brought: [
         "Позиция «без раскачки»: если запрос деловой — первая встреча сразу по делу.",
@@ -1567,7 +1567,7 @@ li { margin-bottom: .3rem; }
       note: "Работает с коммерческим проектом менти. В записях — напоминание, что менторство не обязано начинаться с долгого знакомства."
     },
     {
-      id: "ivan", name: "Иван", full: "Иван Морщагин", role: "Организатор хакатонов, ментор", monogram: "И",
+      id: "ivan", name: "Иван", full: "Иван Морщагин", role: "Организатор хакатонов, ментор", monogram: "И", tg: "ivan_mor",
       meetings: ["05.11"],
       brought: [
         "Практика вместо теории: хакатоны, конкурсы, ярмарки вакансий, питчи.",
@@ -1578,7 +1578,7 @@ li { margin-bottom: .3rem; }
       note: "Подключался на часть встречи 05.11. Его вклад — в инструментах про выход в реальность, а не в кабинетной работе."
     },
     {
-      id: "victoria", name: "Виктория", full: "Виктория Коханая", role: "HR-эксперт, методолог, ментор", monogram: "В",
+      id: "victoria", name: "Виктория", full: "Виктория Коханая", role: "HR-эксперт, методолог, ментор", monogram: "В", tg: "Kokhanaya_va",
       meetings: ["27.11"],
       brought: [
         "Система поиска: пять вакансий и требования к работе вместо прямого «чего ты хочешь».",
@@ -1853,7 +1853,7 @@ li { margin-bottom: .3rem; }
       source: "23.10.2026 · Спикер 1 (Филипп)",
       purpose: ["Доверие", "Контракт"],
       essence: "До созвона менти получает документ: отзывы прошлых менти, коллаж «мой год в фотографиях», пять фильмов, книг и треков, правила коммуникации и короткое видео ментора.",
-      when: "До первого созвона, когда нужно снять страх и не тратить встречу на знакомство.",
+      when: "До первого созвона или встречи, когда нужно снять страх и создать доверительную среду. Я использую для этого обмен рассказами о себе в виде небольших тактов. Один из них — коллаж, рассказ о себе в фотографиях. Используем его для того, чтобы показать свою уязвимость — шаг навстречу, где не нужно стесняться и можно говорить всё как есть.",
       mentor: "Соберите один документ вместо десяти сообщений. Дайте человеку понять, кто вы и как с вами говорить. Трёхминутное видео снимает страх «а это точно живой человек?».",
       menti: "Заполните документ до встречи — это уже работа и первый сигнал вашей включённости. Отметьте, что из материалов ментора вам откликается, а что нет.",
       steps: [
@@ -3365,7 +3365,7 @@ li { margin-bottom: .3rem; }
     },
     alexander: {
       lead: "Держал трезвую позицию: если менти не может сформулировать запрос — это его зона ответственности. Показывал, как выводить человека в реальность через кино, профессию и сторонних экспертов.",
-      thanks: "Спасибо за смелость не делать работу за менти — и за людей, которых ты привёл в клуб."
+      thanks: "Спасибо за вовлеченность в процесс и отличный кейс трудоустройства менти."
     },
     ilya: {
       lead: "Самый инженерный подход: диагностика, шаблоны, границы. С ним появились слоты, дистанция «я не ресурс 24/7» и разговор о том, что ментор не обязан растворяться в менти.",
@@ -3694,7 +3694,6 @@ li { margin-bottom: .3rem; }
       (t.coAuthors.length ? ' · вместе с ' + t.coAuthors.map(function (id) { return '<a href="#/authors?id=' + id + '">' + V.author(id).name + '</a>'; }).join(", ") : "") +
       '<span>' + t.source + '</span></p>' +
       '</div><button class="print-btn" type="button" id="printTool">Скачать PDF</button></div>' +
-      '<p class="print-hint">Откроется окно печати — в нём выберите «Сохранить как PDF».</p>' +
       V.tags(t.purpose) +
       '<p class="tool-lead" style="margin-top:12px">' + t.essence + '</p>' +
       '<div class="tool-when"><b>Когда использовать</b>' + t.when + '</div>' +
@@ -3762,6 +3761,7 @@ li { margin-bottom: .3rem; }
       '<div class="meet-card__col"><h3>Как попробовать</h3><ol>' + x.try.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ol></div>' +
       '</div>' +
       '<div class="meet-card__phrase"><b>Фраза, с которой можно начать</b><q>' + x.phrase + '</q></div>' +
+      '<div class="meet-card__risk"><b>Где ломается</b><p>' + c.risk + '</p></div>' +
       '<div class="meet-card__foot">' +
       '<div><p class="meet-card__label">Ещё два инструмента</p><div class="chips">' + x.extra.map(V.toolChip).join("") + '</div></div>' +
       '<div><p class="meet-card__label">Кто поделился опытом</p><div class="meet-card__people">' + authors + '</div></div>' +
@@ -3770,6 +3770,7 @@ li { margin-bottom: .3rem; }
       '<p class="fork__title">В этой истории ментору важно…</p>' +
       '<ul class="fork__no">' + x.must.no.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul>' +
       '<p class="fork__balance">' + x.must.balance + '</p>' +
+      '<p class="fork__move">' + c.mentorMove + '</p>' +
       '</section>';
   }
 
@@ -3782,19 +3783,16 @@ li { margin-bottom: .3rem; }
       '<div class="case-hero case-hero--' + c.id + '"><span class="case-hero__num">Кейс ' + c.num + ' · ' + c.chapter + '</span></div>' +
       '<div class="detail__meta"><span>Шаг ' + c.num + ' из ' + KB.cases.length + '</span><span>·</span><span>' + (st.short || st.title) + '</span></div>' +
       '<h1>' + c.title + '</h1>' +
+      '<p class="detail__scene">' + c.scene + '</p>' +
       '<div class="case-pair">' +
       '<div class="case-pair__menti"><b>Шаг менти ' + c.num + '</b><p>' + c.step + '</p></div>' +
       '<div class="case-pair__mentor"><b>Ход ментора ' + c.num + '</b><p>' + c.move + '</p></div>' +
       '</div>' +
       meetCard(c) +
-      '<p class="stage-note"><b>Этап ' + st.num + ' · ' + st.title + '.</b> ' + st.note + '</p>' +
-      '<p class="detail__scene">' + c.scene + '</p>' +
-      '<p class="detail__move"><b>Ход ментора.</b> ' + c.mentorMove + '</p>' +
       '<div class="detail__voices">' +
       V.voice("mentor", "Позиция ментора", c.mentorView) +
       V.voice("menti", "Позиция менти", c.mentiView) +
       '</div>' +
-      '<div class="detail__risk"><b>Где ломается.</b> ' + c.risk + '</div>' +
       '<p class="detail__lesson">' + c.lesson + '</p>' +
       '<p class="detail__section-title">Архетипы в этой сцене</p>' +
       '<div class="chips">' + c.archetypes.map(V.archChip).join("") + '</div>' +
@@ -3924,6 +3922,7 @@ li { margin-bottom: .3rem; }
         (rest.length ? '<details class="author__more"><summary>Ещё ' + rest.length + '</summary><div class="author__tools author__tools--more">' + rest.map(chip).join("") + '</div></details>' : '') +
         (st.thanks ? '<p class="author__thanks"><b>Благодарность ведущего</b>' + st.thanks + '</p>' : '') +
         '<div class="author__actions">' +
+        (a.tg ? '<a class="btn btn--ghost" href="https://t.me/' + a.tg + '" target="_blank" rel="noopener noreferrer">@' + a.tg + '</a>' : '') +
         '<button class="btn btn--ghost" type="button" data-card="' + a.id + '" title="PNG 1080×1080 для соцсетей">Скачать карточку</button>' +
         '</div>' +
         '<p class="author__status" data-status="' + a.id + '" role="status" aria-live="polite"></p>' +
@@ -3947,11 +3946,10 @@ li { margin-bottom: .3rem; }
       '<p class="eyebrow">Автор идеи</p>' +
       '<h2 class="author-feature__name">Филипп Чистяков</h2>' +
       '<p class="author-feature__role">Веду клуб менторов СПбГУ · консультирую команды и руководителей · эксперт Президентской академии</p>' +
-      '<p class="author-feature__lead" id="author-project">Мне важно создавать пространство, в котором можно двигаться вместе. Верю, что настоящая ценность возникает в проектах, созданных руками команды небезразличных людей.</p>' +
-      '<p>Мне интересно помогать людям находить ответы на сложные вопросы о работе, развитии и управлении — и превращать идеи в конкретные шаги.</p>' +
-      '<p>Я придумал клуб менторов СПбГУ. Когда мы стали собирать вопросы, которые возникают на встречах, из них сложилась эта база: девять шагов менти, девять ходов ментора и инструменты, которыми можно пользоваться не только в разговоре, но и на практике.</p>' +
-      '<p>За плечами — более 15 лет в консалтинге, политология СПбГУ, MBA на Тайване, Сколково, опыт работы в частных компаниях и государственных структурах.</p>' +
-      '<p>Сегодня я консультирую по организационной культуре, стратегии и корпоративному обучению. Преподаю на факультете ДПО, руковожу центром оценки компетенций Президентской академии в Санкт-Петербурге, участвую в Санкт-Петербургском Форсайт-клубе.</p>' +
+      '<p class="author-feature__lead" id="author-project">Мне нравится создавать пространства, где люди могут обсуждать сложные вопросы, обмениваться опытом и превращать идеи в действия. Верю, что сильные проекты рождаются в командах небезразличных людей.</p>' +
+      '<p>Клуб менторов СПбГУ начался с предложения встречаться и разбирать реальные ситуации из практики. Я стал собирать инструменты, которыми делились участники, — так появилась база «Путь Маугли»: девять этапов работы ментора с менти и инструменты для каждого этапа.</p>' +
+      '<p>Более 15 лет работаю в консалтинге, частных компаниях и государственных структурах. Политолог СПбГУ, MBA на Тайване, обучение в Сколково.</p>' +
+      '<p>Сегодня консультирую по стратегии, организационной культуре и корпоративному обучению, преподаю на факультете ДПО, руковожу Центром оценки компетенций Президентской академии в Санкт-Петербурге, участвую в Санкт-Петербургском Форсайт-клубе.</p>' +
       '</div>' +
       '<aside class="author-feature__side">' +
       '<div class="author-feature__photo" role="img" aria-label="Филипп Чистяков"></div>' +
